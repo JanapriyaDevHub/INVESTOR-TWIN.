@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Investor Twin - Evidence-first AI financial research and market intelligence platform.">
+
+    <title>INVESTOR TWIN | Trust the Evidence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="background-effects">
+        <div class="ambient ambient-one"></div>
+        <div class="ambient ambient-two"></div>
+        <div class="grid-overlay"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+        <a href="/" class="brand">
+            <div class="brand-icon">
+                <svg viewBox="0 0 48 48" fill="none">
+                    <path d="M24 4L40 10V22C40 32 33 40 24 44C15 40 8 32 8 22V10L24 4Z"
+                        stroke="currentColor" stroke-width="2.4"/>
+                    <path d="M17 24L22 29L32 18"
+                        stroke="currentColor" stroke-width="2.6"
+                        stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+
+            <div class="brand-text">
+                <span>INVESTOR <strong>TWIN</strong></span>
+                <small>AURELION SHIELD</small>
+            </div>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home" class="active">Home</a>
+            <a href="#engines">Intelligence</a>
+            <a href="#process">How It Works</a>
+            <a href="#trust">Our Principles</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="{{ url_for('login') }}" class="login-link">Log In</a>
+            <a href="{{ url_for('signup') }}" class="nav-cta">
+                Get Started <span>↗</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="hero section-container" id="home">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span class="status-dot"></span>
+                    INTELLIGENCE BUILT AROUND EVIDENCE
+                </div>
+
+                <h1>
+                    The truth is<br>
+                    hidden in the
+                    <span class="gold-text">noise.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Financial markets are full of opinions, rumours and
+                    predictions. INVESTOR TWIN helps you investigate
+                    information, challenge claims and understand the
+                    evidence before making decisions.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="{{ url_for('signup') }}" class="primary-button">
+                        Explore Intelligence
+                        <span>↗</span>
+                    </a>
+
+                    <a href="#engines" class="secondary-button">
+                        Discover Our Engines
+                        <span>↓</span>
+                    </a>
+                </div>
+
+                <div class="hero-trust">
+                    <div class="trust-icon">✓</div>
+                    <div>
+                        <strong>Evidence-first approach</strong>
+                        <span>Understand the source behind every claim.</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- HERO VISUAL -->
+
+            <div class="hero-visual">
+
+                <div class="orbital orbital-one"></div>
+                <div class="orbital orbital-two"></div>
+
+                <div class="shield-glow"></div>
+
+                <div class="main-shield">
+
+                    <svg viewBox="0 0 240 270" fill="none">
+                        <defs>
+                            <linearGradient id="shieldGold" x1="30" y1="10" x2="210" y2="260">
+                                <stop stop-color="#FFF0B8"/>
+                                <stop offset="0.5" stop-color="#D9A83F"/>
+                                <stop offset="1" stop-color="#8E6424"/>
+                            </linearGradient>
+                            <filter id="glow">
+                                <feGaussianBlur stdDeviation="5" result="blur"/>
+                                <feMerge>
+                                    <feMergeNode in="blur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
+
+                        <path d="M120 10L218 47V113C218 179 178 228 120 260C62 228 22 179 22 113V47L120 10Z"
+                            stroke="url(#shieldGold)" stroke-width="4"
+                            filter="url(#glow)"/>
+
+                        <path d="M120 27L201 57V113C201 168 169 207 120 236C71 207 39 168 39 113V57L120 27Z"
+                            fill="#102943" fill-opacity=".72"
+                            stroke="#C99E48" stroke-opacity=".5"/>
+
+                        <path d="M78 125L107 154L164 96"
+                            stroke="#FFF0B8" stroke-width="8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            filter="url(#glow)"/>
+                    </svg>
+
+                </div>
+
+                <div class="floating-card evidence-card">
+                    <div class="mini-card-icon green">✓</div>
+                    <div>
+                        <small>VERIFICATION ENGINE</small>
+                        <strong>Evidence-led analysis</strong>
+                    </div>
+                </div>
+
+                <div class="floating-card signal-card">
+                    <div class="mini-card-icon gold">⌁</div>
+                    <div>
+                        <small>THREAT INTELLIGENCE</small>
+                        <strong>Signal inspection</strong>
+                    </div>
+                </div>
+
+                <div class="visual-label">
+                    <span class="status-dot"></span>
+                    RESEARCH INTELLIGENCE SYSTEM
+                </div>
+
+            </div>
+        </section>
+
+        <!-- INTRO STRIP -->
+
+        <section class="intro-strip">
+            <div class="section-container intro-inner">
+                <div>
+                    <span class="strip-label">OUR MISSION</span>
+                    <h2>Less speculation. More evidence.</h2>
+                </div>
+
+                <p>
+                    A research environment designed to question,
+                    verify and explain financial information.
+                </p>
+            </div>
+        </section>
+
+        <!-- ENGINES -->
+
+        <section class="engines-section section-container" id="engines">
+
+            <div class="section-heading">
+                <span class="section-kicker">THREE INTELLIGENCE ENGINES</span>
+                <h2>Investigate beyond<br><span class="gold-text">the obvious.</span></h2>
+                <p>
+                    Three connected engines. One evidence-first
+                    research experience.
+                </p>
+            </div>
+
+            <div class="engine-grid">
+
+                <article class="engine-card market-card">
+
+                    <div class="engine-number">01 / DEBATE</div>
+
+                    <div class="engine-icon gold-icon">
+                        <svg viewBox="0 0 48 48" fill="none">
+                            <path d="M8 10H40V32H25L16 40V32H8V10Z"
+                                stroke="currentColor" stroke-width="2"/>
+                            <path d="M15 18H33M15 24H28"
+                                stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
+                    <h3>Market Court</h3>
+
+                    <p>
+                        Challenge a stock thesis through opposing
+                        AI perspectives, evidence review and
+                        a reasoned final assessment.
+                    </p>
+
+                    <div class="engine-tags">
+                        <span>Bull Agent</span>
+                        <span>Bear Agent</span>
+                        <span>Judge Agent</span>
+                    </div>
+
+                    <a href="{{ url_for('signup') }}" class="engine-link">
+                        Explore engine <span>↗</span>
+                    </a>
+
+                </article>
+
+                <article class="engine-card evidence-card-main">
+
+                    <div class="engine-number">02 / VERIFICATION</div>
+
+                    <div class="engine-icon green-icon">
+                        <svg viewBox="0 0 48 48" fill="none">
+                            <path d="M12 6H29L38 15V41H12V6Z"
+                                stroke="currentColor" stroke-width="2"/>
+                            <path d="M28 6V16H38M18 25H32M18 31H29"
+                                stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round"/>
+                            <path d="M18 19L21 22L26 16"
+                                stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
+                    <h3>Evidence Vault</h3>
+
+                    <p>
+                        Trace important claims back to original
+                        sources and inspect supporting passages
+                        before accepting a conclusion.
+                    </p>
+
+                    <div class="engine-tags">
+                        <span>Source tracing</span>
+                        <span>Claim checking</span>
+                    </div>
+
+                    <a href="{{ url_for('signup') }}" class="engine-link">
+                        Explore engine <span>↗</span>
+                    </a>
+
+                </article>
+
+                <article class="engine-card shadow-card">
+
+                    <div class="engine-number">03 / THREAT DETECTION</div>
+
+                    <div class="engine-icon red-icon">
+                        <svg viewBox="0 0 48 48" fill="none">
+                            <path d="M24 5L42 37H6L24 5Z"
+                                stroke="currentColor" stroke-width="2"/>
+                            <path d="M24 17V26M24 31V32"
+                                stroke="currentColor" stroke-width="3"
+                                stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
+                    <h3>Shadow Signal</h3>
+
+                    <p>
+                        Inspect suspicious claims, misleading
+                        narratives, conflicting information
+                        and possible manipulation attempts.
+                    </p>
+
+                    <div class="engine-tags">
+                        <span>Rumour inspection</span>
+                        <span>Threat signals</span>
+                    </div>
+
+                    <a href="{{ url_for('signup') }}" class="engine-link">
+                        Explore engine <span>↗</span>
+                    </a>
+
+                </article>
+
+            </div>
+        </section>
+
+        <!-- PROCESS -->
+
+        <section class="process-section" id="process">
+
+            <div class="section-container">
+
+                <div class="section-heading center-heading">
+                    <span class="section-kicker">THE RESEARCH JOURNEY</span>
+                    <h2>From market noise<br>to <span class="gold-text">clearer thinking.</span></h2>
+                    <p>A transparent workflow that makes reasoning easier to inspect.</p>
+                </div>
+
+                <div class="process-grid">
+
+                    <div class="process-item">
+                        <div class="process-icon">01</div>
+                        <h3>Investigate</h3>
+                        <p>Choose a company and begin a research session.</p>
+                    </div>
+
+                    <div class="process-item">
+                        <div class="process-icon">02</div>
+                        <h3>Verify</h3>
+                        <p>Inspect information, sources and supporting evidence.</p>
+                    </div>
+
+                    <div class="process-item">
+                        <div class="process-icon">03</div>
+                        <h3>Challenge</h3>
+                        <p>Compare opposing arguments and investigate suspicious signals.</p>
+                    </div>
+
+                    <div class="process-item">
+                        <div class="process-icon">04</div>
+                        <h3>Understand</h3>
+                        <p>Review a transparent research report with risks and uncertainty.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- TRUST -->
+
+        <section class="trust-section section-container" id="trust">
+
+            <div class="trust-panel">
+
+                <div class="trust-panel-content">
+                    <span class="section-kicker">OUR COMMITMENT</span>
+
+                    <h2>
+                        Trust should be<br>
+                        <span class="gold-text">earned by evidence.</span>
+                    </h2>
+
+                    <p>
+                        INVESTOR TWIN is designed to support financial
+                        understanding through transparent research,
+                        source inspection and balanced reasoning.
+                    </p>
+
+                    <div class="principle-list">
+                        <div><span>✓</span> Evidence before conclusions</div>
+                        <div><span>✓</span> Opposing perspectives matter</div>
+                        <div><span>✓</span> Uncertainty must be visible</div>
+                        <div><span>✓</span> No guaranteed returns</div>
+                    </div>
+                </div>
+
+                <div class="trust-emblem">
+                    <div class="emblem-ring">
+                        <div class="emblem-shield">◆</div>
+                    </div>
+                    <span>INTELLIGENCE WITH INTEGRITY</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FINAL CTA -->
+
+        <section class="final-cta section-container">
+
+            <span class="section-kicker">BEGIN WITH BETTER QUESTIONS</span>
+
+            <h2>
+                Don't follow the noise.<br>
+                <span class="gold-text">Investigate it.</span>
+            </h2>
+
+            <p>
+                Start exploring a more transparent approach
+                to financial research.
+            </p>
+
+            <a href="{{ url_for('signup') }}" class="primary-button">
+                Enter Investor Twin <span>↗</span>
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+        <div class="section-container footer-inner">
+
+            <a href="/" class="brand footer-brand">
+                <div class="brand-icon">◆</div>
+                <div class="brand-text">
+                    <span>INVESTOR <strong>TWIN</strong></span>
+                    <small>AURELION SHIELD</small>
+                </div>
+            </a>
+
+            <p>
+                © 2026 INVESTOR TWIN. Built for evidence-led research.
+            </p>
+
+            <span class="footer-status">
+                <span class="status-dot"></span>
+                RESEARCH. VERIFY. UNDERSTAND.
+            </span>
+
+        </div>
+
+        <div class="disclaimer">
+            INVESTOR TWIN is an educational research platform,
+            not financial advice or a recommendation to buy or sell securities.
+            All analysis may contain uncertainty.
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>

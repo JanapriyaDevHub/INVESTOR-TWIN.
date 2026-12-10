@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Lab | INVESTOR TWIN</title>
+    <style>
+        :root {
+            --bg: #071426;
+            --panel: #102943;
+            --panel2: #0b2036;
+            --gold: #E9BD61;
+            --white: #E9F1FA;
+            --muted: #91A6BC;
+            --green: #20D6A0;
+            --red: #FF7185;
+            --border: rgba(233,189,97,.18);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: radial-gradient(circle at 80% 0%, #173653 0, transparent 35%), var(--bg);
+            color: var(--white);
+            font-family: Inter, Arial, sans-serif;
+        }
+        button, input { font: inherit; }
+        .layout { display: flex; min-height: 100vh; }
+        aside {
+            width: 245px;
+            flex-shrink: 0;
+            padding: 28px 18px;
+            background: rgba(5,17,32,.94);
+            border-right: 1px solid var(--border);
+        }
+        .brand {
+            color: var(--gold);
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin: 0 0 8px;
+        }
+        .brand-sub { color: var(--muted); font-size: 10px; letter-spacing: 3px; margin-bottom: 38px; }
+        .nav-label { color: #71869C; font-size: 10px; letter-spacing: 2px; margin: 25px 10px 12px; }
+        nav a {
+            display: block;
+            padding: 12px;
+            margin: 5px 0;
+            color: #A9BBD0;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 13px;
+            transition: .2s;
+        }
+        nav a:hover, nav a.active {
+            color: var(--gold);
+            background: rgba(233,189,97,.09);
+            border: 1px solid var(--border);
+        }
+        main { flex: 1; min-width: 0; padding: 35px 4%; }
+        .top { display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; }
+        .eyebrow { color: var(--green); font-size: 10px; letter-spacing: 3px; font-weight: 700; }
+        h1 { font-size: clamp(27px,4vw,38px); margin: 10px 0; }
+        .subtitle { color: var(--muted); font-size: 13px; line-height: 1.7; }
+        .tag {
+            border: 1px solid rgba(32,214,160,.3);
+            color: var(--green);
+            padding: 9px 13px;
+            border-radius: 20px;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+        .notice {
+            margin: 25px 0;
+            padding: 15px 18px;
+            border: 1px solid rgba(233,189,97,.25);
+            background: rgba(233,189,97,.06);
+            border-radius: 12px;
+            color: #EBD7A9;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .card {
+            background: linear-gradient(145deg,rgba(16,41,67,.95),rgba(8,27,47,.95));
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 20px;
+            min-width: 0;
+        }
+        .stat-label { color: var(--muted); font-size: 11px; }
+        .stat-value { font-size: 25px; font-weight: 750; margin-top: 13px; overflow-wrap: anywhere; }
+        .gold { color: var(--gold); }
+        .green { color: var(--green); }
+        .red { color: var(--red); }
+        .section-title { font-size: 17px; margin: 0 0 18px; }
+        .workspace {
+            display: grid;
+            grid-template-columns: minmax(0,1.2fr) minmax(280px,.8fr);
+            gap: 18px;
+            margin-top: 20px;
+        }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+        label { display: block; color: var(--muted); font-size: 11px; margin-bottom: 8px; }
+        input {
+            width: 100%;
+            padding: 12px;
+            background: #071A2D;
+            border: 1px solid rgba(145,166,188,.22);
+            border-radius: 8px;
+            color: var(--white);
+            outline: none;
+        }
+        input:focus { border-color: var(--gold); }
+        .field { margin-bottom: 14px; }
+        .btn {
+            border: 0;
+            border-radius: 8px;
+            background: linear-gradient(110deg,#E9BD61,#F6E7BD);
+            color: #172337;
+            font-weight: 800;
+            padding: 12px 18px;
+            cursor: pointer;
+        }
+        .btn:hover { filter: brightness(1.08); }
+        .btn-secondary {
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--border);
+        }
+        .message { min-height: 20px; margin-top: 12px; font-size: 12px; color: var(--green); }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 650px; }
+        th,td { text-align: left; padding: 14px 12px; border-bottom: 1px solid rgba(145,166,188,.12); font-size: 12px; }
+        th { color: var(--muted); font-weight: 600; }
+        td { color: #DCE7F3; }
+        .delete {
+            background: transparent;
+            border: 1px solid rgba(255,113,133,.35);
+            color: var(--red);
+            border-radius: 6px;
+            padding: 6px 9px;
+            cursor: pointer;
+        }
+        .empty { text-align: center; color: var(--muted); padding: 28px; font-size: 12px; }
+        .small-note { color: var(--muted); font-size: 10px; line-height: 1.6; margin-top: 15px; }
+        @media(max-width:900px) {
+            aside { width: 190px; }
+            .workspace { grid-template-columns: 1fr; }
+        }
+        @media(max-width:650px) {
+            .layout { display: block; }
+            aside { width: 100%; padding: 18px; }
+            .brand-sub { margin-bottom: 15px; }
+            nav { display: flex; flex-wrap: wrap; gap: 5px; }
+            .nav-label { width: 100%; margin: 12px 5px 5px; }
+            nav a { padding: 9px; font-size: 11px; }
+            main { padding: 25px 17px; }
+            .stats { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="layout">
+    <aside>
+        <div class="brand">INVESTOR TWIN</div>
+        <div class="brand-sub">AURELION SHIELD</div>
+        <nav>
+            <div class="nav-label">WORKSPACE</div>
+            <a href="/dashboard">◈ Dashboard</a>
+            <a href="/research">⌕ Research</a>
+            <a href="/market-court">⚖ Market Court</a>
+            <a href="/evidence-vault">▣ Evidence Vault</a>
+            <a href="/shadow-signal">◉ Shadow Signal</a>
+            <a href="/report">▤ Research Report</a>
+            <div class="nav-label">INTELLIGENCE TOOLS</div>
+            <a href="/what-if">◇ What If Lab</a>
+            <a class="active" href="/portfolio">▥ Portfolio Lab</a>
+            <a href="/history">◷ Research History</a>
+            <div class="nav-label">ACCOUNT</div>
+            <a href="/profile">◎ Investor Profile</a>
+            <a href="/settings">⚙ Settings</a>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="top">
+            <div>
+                <div class="eyebrow">PERSONAL WEALTH SIMULATION</div>
+                <h1>Portfolio <span class="gold">Lab</span></h1>
+                <p class="subtitle">Explore hypothetical holdings and understand portfolio performance.</p>
+            </div>
+            <div class="tag">PAPER PORTFOLIO · NO REAL TRADES</div>
+        </div>
+
+        <div class="notice">
+            <strong>Simulation only:</strong> This tool stores your entries in this browser.
+            Prices are entered manually; there is no live market feed, broker connection,
+            or real-money trading.
+        </div>
+
+        <div class="stats">
+            <div class="card">
+                <div class="stat-label">PAPER INVESTMENT</div>
+                <div class="stat-value gold" id="totalCost">₹0.00</div>
+            </div>
+            <div class="card">
+                <div class="stat-label">ESTIMATED VALUE</div>
+                <div class="stat-value" id="totalValue">₹0.00</div>
+            </div>
+            <div class="card">
+                <div class="stat-label">HYPOTHETICAL P&L</div>
+                <div class="stat-value" id="totalProfit">₹0.00</div>
+            </div>
+        </div>
+
+        <div class="workspace">
+            <section class="card">
+                <h2 class="section-title">Add a Paper Holding</h2>
+                <form id="holdingForm">
+                    <div class="field">
+                        <label for="company">Company / Asset Name</label>
+                        <input id="company" maxlength="60" placeholder="Example: Example Technologies" required>
+                    </div>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="symbol">Symbol</label>
+                            <input id="symbol" maxlength="15" placeholder="EXAMPLE" required>
+                        </div>
+                        <div class="field">
+                            <label for="quantity">Quantity</label>
+                            <input id="quantity" type="number" min="0.0001" step="any" placeholder="10" required>
+                        </div>
+                        <div class="field">
+                            <label for="buyPrice">Purchase Price (₹)</label>
+                            <input id="buyPrice" type="number" min="0.01" step="any" placeholder="100" required>
+                        </div>
+                        <div class="field">
+                            <label for="currentPrice">Manual Current Price (₹)</label>
+                            <input id="currentPrice" type="number" min="0.01" step="any" placeholder="110" required>
+                        </div>
+                    </div>
+                    <button class="btn" type="submit">+ Add Holding</button>
+                    <div class="message" id="formMessage" role="status"></div>
+                </form>
+                <p class="small-note">Enter your own hypothetical prices. They are not verified market quotes.</p>
+            </section>
+
+            <section class="card">
+                <h2 class="section-title">Portfolio Insights</h2>
+                <div class="stat-label">NUMBER OF HOLDINGS</div>
+                <div class="stat-value gold" id="holdingCount">0</div>
+                <div style="height:1px;background:var(--border);margin:20px 0"></div>
+                <div class="stat-label">OVERALL RETURN</div>
+                <div class="stat-value" id="returnPercent">0.00%</div>
+                <p class="small-note">Return is calculated using the manual purchase and current prices you entered. It excludes taxes, fees and dividends.</p>
+                <button class="btn btn-secondary" id="clearAll" type="button">Clear Paper Portfolio</button>
+            </section>
+        </div>
+
+        <section class="card" style="margin-top:20px">
+            <h2 class="section-title">Your Paper Holdings</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ASSET</th>
+                            <th>QUANTITY</th>
+                            <th>BUY PRICE</th>
+                            <th>MANUAL PRICE</th>
+                            <th>INVESTED</th>
+                            <th>VALUE</th>
+                            <th>P&L</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody id="holdingsBody">
+                        <tr><td colspan="8" class="empty">No paper holdings yet. Add one above to begin.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <p class="small-note">Educational tool only. This is not investment advice or a recommendation to buy or sell any security.</p>
+    </main>
+</div>
+
+<script>
+(() => {
+    const STORAGE_KEY = "investor_twin_paper_portfolio_v1";
+    const form = document.getElementById("holdingForm");
+    const body = document.getElementById("holdingsBody");
+    const message = document.getElementById("formMessage");
+
+    let holdings = [];
+
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        holdings = Array.isArray(saved) ? saved.filter(item =>
+            item &&
+            typeof item.id === "string" &&
+            typeof item.company === "string" &&
+            Number.isFinite(item.quantity) &&
+            Number.isFinite(item.buyPrice) &&
+            Number.isFinite(item.currentPrice)
+        ) : [];
+    } catch {
+        holdings = [];
+    }
+
+    const money = value => "₹" + value.toLocaleString("en-IN", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+
+    function save() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(holdings));
+    }
+
+    function addCell(row, value, className = "") {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        if (className) cell.className = className;
+        row.appendChild(cell);
+        return cell;
+    }
+
+    function render() {
+        body.replaceChildren();
+
+        if (!holdings.length) {
+            const row = document.createElement("tr");
+            const cell = document.createElement("td");
+            cell.colSpan = 8;
+            cell.className = "empty";
+            cell.textContent = "No paper holdings yet. Add one above to begin.";
+            row.appendChild(cell);
+            body.appendChild(row);
+        }
+
+        let invested = 0;
+        let value = 0;
+
+        holdings.forEach(item => {
+            const cost = item.quantity * item.buyPrice;
+            const current = item.quantity * item.currentPrice;
+            const profit = current - cost;
+            invested += cost;
+            value += current;
+
+            const row = document.createElement("tr");
+            addCell(row, item.company + " (" + item.symbol + ")");
+            addCell(row, item.quantity.toLocaleString("en-IN"));
+            addCell(row, money(item.buyPrice));
+            addCell(row, money(item.currentPrice));
+            addCell(row, money(cost));
+            addCell(row, money(current));
+            addCell(row, money(profit), profit >= 0 ? "green" : "red");
+
+            const actionCell = document.createElement("td");
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "delete";
+            remove.textContent = "Remove";
+            remove.addEventListener("click", () => {
+                holdings = holdings.filter(h => h.id !== item.id);
+                save();
+                render();
+            });
+            actionCell.appendChild(remove);
+            row.appendChild(actionCell);
+            body.appendChild(row);
+        });
+
+        const profit = value - invested;
+        const percent = invested > 0 ? (profit / invested) * 100 : 0;
+
+        document.getElementById("totalCost").textContent = money(invested);
+        document.getElementById("totalValue").textContent = money(value);
+
+        const profitElement = document.getElementById("totalProfit");
+        profitElement.textContent = (profit > 0 ? "+" : "") + money(profit);
+        profitElement.className = "stat-value " + (profit >= 0 ? "green" : "red");
+
+        document.getElementById("holdingCount").textContent = holdings.length;
+
+        const returnElement = document.getElementById("returnPercent");
+        returnElement.textContent = (percent > 0 ? "+" : "") + percent.toFixed(2) + "%";
+        returnElement.className = "stat-value " + (percent >= 0 ? "green" : "red");
+    }
+
+    form.addEventListener("submit", event => {
+        event.preventDefault();
+
+        const company = document.getElementById("company").value.trim();
+        const symbol = document.getElementById("symbol").value.trim().toUpperCase();
+        const quantity = Number(document.getElementById("quantity").value);
+        const buyPrice = Number(document.getElementById("buyPrice").value);
+        const currentPrice = Number(document.getElementById("currentPrice").value);
+
+        if (!company || !symbol || !Number.isFinite(quantity) || quantity <= 0 ||
+            !Number.isFinite(buyPrice) || buyPrice <= 0 ||
+            !Number.isFinite(currentPrice) || currentPrice <= 0) {
+            message.textContent = "Please enter valid values in all fields.";
+            message.className = "message red";
+            return;
+        }
+
+        holdings.push({
+            id: Date.now().toString() + Math.random().toString(16).slice(2),
+            company,
+            symbol,
+            quantity,
+            buyPrice,
+            currentPrice
+        });
+
+        save();
+        render();
+        form.reset();
+        message.textContent = "Paper holding added successfully.";
+        message.className = "message green";
+    });
+
+    document.getElementById("clearAll").addEventListener("click", () => {
+        if (!holdings.length) {
+            message.textContent = "Your paper portfolio is already empty.";
+            return;
+        }
+        if (!confirm("Clear all paper holdings from this browser?")) return;
+        holdings = [];
+        save();
+        render();
+        message.textContent = "Paper portfolio cleared.";
+    });
+
+    render();
+})();
+</script>
+</body>
+</html>

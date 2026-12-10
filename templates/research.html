@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Research | INVESTOR TWIN</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 85% 10%,#233d5066,transparent 38%),linear-gradient(135deg,#061323,#102943 55%,#071426);color:#E9F1FA;font-family:Arial,sans-serif;min-height:100vh}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;flex-shrink:0;padding:28px 18px;background:#050f1eeF;border-right:1px solid #E9BD6133}
+.brand{color:#F6E7BD;font-size:20px;font-weight:800;letter-spacing:2px;padding:8px 10px 30px}
+.brand span{color:#E9BD61}
+.nav-label{color:#7189A3;font-size:10px;letter-spacing:2px;padding:18px 12px 10px}
+.nav-link{display:block;padding:13px 12px;margin:5px 0;border-radius:9px;color:#AFC1D5;text-decoration:none;font-size:13px}
+.nav-link:hover,.nav-link.active{color:#F6E7BD;background:#E9BD611A;border-left:3px solid #E9BD61}
+main{flex:1;min-width:0;padding:35px}
+.eyebrow{color:#20D6A0;font-size:11px;letter-spacing:3px}
+h1{color:#F6E7BD;font-size:32px;margin:12px 0}
+.subtitle{color:#AFC1D5;line-height:1.7;max-width:700px}
+.research-card{max-width:850px;margin-top:32px;padding:30px;background:#071426CC;border:1px solid #E9BD6144;border-radius:18px;box-shadow:0 20px 60px #0004}
+.research-card h2{color:#F6E7BD;margin-top:0}
+.field{margin:22px 0}
+.field label{display:block;color:#C6D4E2;font-size:13px;margin-bottom:9px}
+.field input{width:100%;padding:15px;border:1px solid #AFC1D533;border-radius:10px;background:#102943;color:#fff;font-size:15px;outline:none}
+.field input:focus{border-color:#E9BD61;box-shadow:0 0 0 3px #E9BD611A}
+.hint{color:#8199B1;font-size:12px;margin-top:8px}
+.submit{width:100%;padding:16px;border:0;border-radius:10px;background:linear-gradient(100deg,#E9BD61,#F6E7BD);color:#071426;font-weight:bold;font-size:15px;cursor:pointer}
+.submit:disabled{opacity:.6;cursor:wait}
+#message{margin-top:15px;font-size:13px;line-height:1.5}
+.notice{margin-top:25px;padding:17px;border-left:3px solid #20D6A0;background:#20D6A00D;color:#AFC1D5;font-size:13px;line-height:1.7}
+@media(max-width:700px){.layout{display:block}.sidebar{width:auto;padding:15px}.sidebar nav{display:flex;overflow-x:auto}.nav-label{display:none}.nav-link{white-space:nowrap}main{padding:22px 16px}.research-card{padding:20px}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+    <div class="brand">INVESTOR <span>TWIN</span></div>
+    <nav>
+        <div class="nav-label">WORKSPACE</div>
+        <a class="nav-link" href="/dashboard">◈ Dashboard</a>
+        <a class="nav-link active" href="/research">⌕ Stock Research</a>
+        <a class="nav-link" href="/market-court">⚖ Market Court</a>
+        <a class="nav-link" href="/evidence-vault">▣ Evidence Vault</a>
+        <a class="nav-link" href="/shadow-signal">◉ Shadow Signal</a>
+        <div class="nav-label">INTELLIGENCE LABS</div>
+        <a class="nav-link" href="/what-if">◇ What If Lab</a>
+        <a class="nav-link" href="/portfolio">▤ Portfolio Lab</a>
+        <a class="nav-link" href="/history">◷ Research History</a>
+        <div class="nav-label">ACCOUNT</div>
+        <a class="nav-link" href="/profile">◎ Investor Profile</a>
+        <a class="nav-link" href="/settings">⚙ Settings</a>
+    </nav>
+</aside>
+
+<main>
+    <div class="eyebrow">AURELION SHIELD · RESEARCH DESK</div>
+    <h1>Start a Research Session</h1>
+    <p class="subtitle">
+        Choose a company to begin your research journey.
+        Your research session will be recorded in your personal history.
+    </p>
+
+    <section class="research-card">
+        <h2>Company Intelligence Request</h2>
+        <p class="subtitle">Enter the company details below to create a research session.</p>
+
+        <form id="researchForm">
+            <div class="field">
+                <label for="company">Company Name</label>
+                <input id="company" type="text" maxlength="150"
+                       placeholder="Example: Reliance Industries" required>
+            </div>
+
+            <div class="field">
+                <label for="symbol">Stock Symbol</label>
+                <input id="symbol" type="text" maxlength="20"
+                       placeholder="Example: RELIANCE" required>
+                <div class="hint">Enter the exchange ticker symbol, without spaces.</div>
+            </div>
+
+            <button class="submit" id="startButton" type="submit">
+                Create Research Session →
+            </button>
+            <div id="message" role="status" aria-live="polite"></div>
+        </form>
+    </section>
+
+    <div class="notice">
+        <strong>Evidence-first research</strong><br>
+        This step creates and saves a research session. Live market analysis,
+        agent debate and verified forecasts will be connected in the upcoming
+        intelligence engines. No market prediction is generated at this stage.
+    </div>
+</main>
+</div>
+
+<script>
+const form = document.getElementById("researchForm");
+const message = document.getElementById("message");
+const button = document.getElementById("startButton");
+
+form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const company = document.getElementById("company").value.trim();
+    const symbol = document.getElementById("symbol").value.trim().toUpperCase();
+
+    if (!company || !symbol) {
+        message.style.color = "#FF8585";
+        message.textContent = "Please enter both company name and stock symbol.";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Creating session...";
+    message.textContent = "";
+
+    try {
+        const response = await fetch("/api/history", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                company_name: company,
+                stock_symbol: symbol
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Could not create research session.");
+        }
+
+        message.style.color = "#20D6A0";
+        message.textContent = "Research session created! Opening Market Court...";
+
+        setTimeout(() => {
+            window.location.href = "/market-court";
+        }, 1000);
+
+    } catch (error) {
+        message.style.color = "#FF8585";
+        message.textContent = error.message;
+        button.disabled = false;
+        button.textContent = "Create Research Session →";
+    }
+});
+</script>
+</body>
+</html>

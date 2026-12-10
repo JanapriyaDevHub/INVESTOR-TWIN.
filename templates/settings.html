@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings | INVESTOR TWIN</title>
+<style>
+:root {
+    --bg:#071426;--panel:#102943;--gold:#E9BD61;
+    --white:#E9F1FA;--muted:#91A6BC;--green:#20D6A0;
+    --red:#FF7185;--border:rgba(233,189,97,.18);
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 80% 0%,#173653,transparent 35%),var(--bg);color:var(--white);font-family:Arial,sans-serif}
+.layout{display:flex;min-height:100vh}
+aside{width:245px;flex-shrink:0;padding:28px 18px;background:#051120;border-right:1px solid var(--border)}
+.brand{color:var(--gold);font-size:19px;font-weight:800;letter-spacing:2px}
+.brand-sub{color:var(--muted);font-size:10px;letter-spacing:3px;margin:8px 0 35px}
+.nav-label{color:#71869C;font-size:10px;letter-spacing:2px;margin:24px 10px 12px}
+nav a{display:block;padding:12px;margin:5px 0;color:#A9BBD0;text-decoration:none;border-radius:9px;font-size:13px}
+nav a:hover,nav a.active{color:var(--gold);background:#192c3d;border:1px solid var(--border)}
+main{flex:1;min-width:0;padding:35px 4%}
+.eyebrow{color:var(--green);font-size:10px;letter-spacing:3px;font-weight:bold}
+h1{font-size:36px;margin:12px 0}
+.subtitle{color:var(--muted);font-size:13px;line-height:1.7}
+.card{background:linear-gradient(145deg,#102943,#091d32);border:1px solid var(--border);border-radius:15px;padding:23px;margin-top:22px}
+h2{font-size:17px;margin:0 0 20px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:15px 0;border-bottom:1px solid rgba(145,166,188,.13)}
+.row:last-child{border-bottom:0}
+.key{font-size:11px;color:var(--muted);margin-bottom:6px}
+.value{font-size:14px;overflow-wrap:anywhere}
+.pill{font-size:10px;color:var(--green);border:1px solid rgba(32,214,160,.3);padding:7px 10px;border-radius:20px}
+button{border:0;border-radius:8px;padding:12px 17px;font-weight:bold;cursor:pointer}
+.primary{background:linear-gradient(110deg,#E9BD61,#F6E7BD);color:#172337}
+.secondary{background:transparent;border:1px solid var(--border);color:var(--gold)}
+.danger{background:rgba(255,113,133,.1);border:1px solid rgba(255,113,133,.35);color:var(--red)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.note{color:var(--muted);font-size:11px;line-height:1.7;margin-top:16px}
+.message{font-size:12px;color:var(--green);margin-top:15px}
+.error{color:var(--red)}
+@media(max-width:750px){
+.layout{display:block}aside{width:100%;padding:18px}nav{display:flex;flex-wrap:wrap}
+.nav-label{width:100%;margin:12px 5px 5px}nav a{font-size:11px;padding:9px}
+main{padding:25px 17px}.row{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+    <div class="brand">INVESTOR TWIN</div>
+    <div class="brand-sub">AURELION SHIELD</div>
+    <nav>
+        <div class="nav-label">WORKSPACE</div>
+        <a href="/dashboard">◈ Dashboard</a>
+        <a href="/research">⌕ Research</a>
+        <a href="/market-court">⚖ Market Court</a>
+        <a href="/evidence-vault">▣ Evidence Vault</a>
+        <a href="/shadow-signal">◉ Shadow Signal</a>
+        <a href="/report">▤ Research Report</a>
+        <div class="nav-label">INTELLIGENCE TOOLS</div>
+        <a href="/what-if">◇ What If Lab</a>
+        <a href="/portfolio">▥ Portfolio Lab</a>
+        <a href="/history">◷ Research History</a>
+        <div class="nav-label">ACCOUNT</div>
+        <a href="/profile">◎ Investor Profile</a>
+        <a class="active" href="/settings">⚙ Settings</a>
+    </nav>
+</aside>
+
+<main>
+    <div class="eyebrow">ACCOUNT CONTROL CENTER</div>
+    <h1>Platform <span style="color:var(--gold)">Settings</span></h1>
+    <p class="subtitle">Manage your account information, review your investor preferences and access security guidance.</p>
+
+    <section class="card">
+        <h2>Account Information</h2>
+        <div class="row">
+            <div><div class="key">FULL NAME</div><div class="value" id="userName">Loading...</div></div>
+            <span class="pill">ACCOUNT</span>
+        </div>
+        <div class="row">
+            <div><div class="key">EMAIL ADDRESS</div><div class="value" id="userEmail">Loading...</div></div>
+            <span class="pill">REGISTERED</span>
+        </div>
+        <div class="row">
+            <div><div class="key">ACCOUNT STATUS</div><div class="value" id="accountStatus">Checking...</div></div>
+            <span class="pill">SESSION</span>
+        </div>
+        <div class="message" id="accountMessage" role="status"></div>
+    </section>
+
+    <section class="card">
+        <h2>Investor Preferences</h2>
+        <div class="row">
+            <div><div class="key">INVESTMENT EXPERIENCE</div><div class="value" id="experience">Loading...</div></div>
+        </div>
+        <div class="row">
+            <div><div class="key">RISK TOLERANCE</div><div class="value" id="risk">Loading...</div></div>
+        </div>
+        <div class="row">
+            <div><div class="key">INVESTMENT HORIZON</div><div class="value" id="horizon">Loading...</div></div>
+        </div>
+        <div class="row">
+            <div><div class="key">PREFERRED SECTORS</div><div class="value" id="sectors">Loading...</div></div>
+        </div>
+        <div class="actions">
+            <button class="primary" onclick="location.href='/profile'">Edit Investor Profile</button>
+        </div>
+        <p class="note">Investor preferences can be updated through your Investor Profile page.</p>
+    </section>
+
+    <section class="card">
+        <h2>Security & Privacy</h2>
+        <div class="row">
+            <div>
+                <div class="key">ACCOUNT PROTECTION</div>
+                <div class="value">Your account uses authenticated sessions.</div>
+            </div>
+            <span class="pill">ENABLED</span>
+        </div>
+        <div class="row">
+            <div>
+                <div class="key">PASSWORD SAFETY</div>
+                <div class="value">Never share your password or API keys.</div>
+            </div>
+        </div>
+        <div class="row">
+            <div>
+                <div class="key">API KEY SECURITY</div>
+                <div class="value">Keep secret keys inside your local .env file. Never upload them to GitHub.</div>
+            </div>
+        </div>
+        <p class="note">Password change and account deletion are not available on this page because the current backend endpoints have not been confirmed.</p>
+    </section>
+
+    <section class="card">
+        <h2>Session Management</h2>
+        <p class="subtitle">Log out from your current INVESTOR TWIN session.</p>
+        <div class="actions">
+            <button class="danger" id="logoutButton">Log Out Securely</button>
+        </div>
+        <div class="message" id="logoutMessage" role="status"></div>
+    </section>
+</main>
+</div>
+
+<script>
+async function loadSettings() {
+    const accountMessage = document.getElementById("accountMessage");
+
+    try {
+        const [userResponse, profileResponse] = await Promise.all([
+            fetch("/api/me", {credentials:"same-origin"}),
+            fetch("/api/profile", {credentials:"same-origin"})
+        ]);
+
+        if (userResponse.status === 401 || profileResponse.status === 401) {
+            location.href = "/login";
+            return;
+        }
+
+        if (!userResponse.ok || !profileResponse.ok) {
+            throw new Error("Could not load account settings.");
+        }
+
+        const userData = await userResponse.json();
+        const profileData = await profileResponse.json();
+
+        const user = userData.user || userData;
+        const profile = profileData.profile || profileData;
+
+        document.getElementById("userName").textContent =
+            user.name || user.full_name || "Not available";
+
+        document.getElementById("userEmail").textContent =
+            user.email || "Not available";
+
+        document.getElementById("accountStatus").textContent =
+            "Authenticated";
+
+        document.getElementById("experience").textContent =
+            profile.experience || "Not set";
+
+        document.getElementById("risk").textContent =
+            profile.risk || "Not set";
+
+        document.getElementById("horizon").textContent =
+            profile.horizon || "Not set";
+
+        const sectors = profile.preferred_sectors;
+        document.getElementById("sectors").textContent =
+            Array.isArray(sectors) ? (sectors.join(", ") || "Not set")
+            : (sectors || "Not set");
+
+        accountMessage.textContent = "Account information loaded successfully.";
+    } catch (error) {
+        accountMessage.textContent = error.message;
+        accountMessage.className = "message error";
+        document.getElementById("accountStatus").textContent = "Unavailable";
+    }
+}
+
+document.getElementById("logoutButton").addEventListener("click", async () => {
+    const message = document.getElementById("logoutMessage");
+    const button = document.getElementById("logoutButton");
+
+    if (!confirm("Are you sure you want to log out?")) return;
+
+    button.disabled = true;
+    message.textContent = "Logging out...";
+
+    try {
+        const response = await fetch("/api/logout", {
+            method: "POST",
+            credentials: "same-origin"
+        });
+
+        if (!response.ok) throw new Error("Logout failed. Please try again.");
+
+        location.href = "/login";
+    } catch (error) {
+        message.textContent = error.message;
+        message.className = "message error";
+        button.disabled = false;
+    }
+});
+
+loadSettings();
+</script>
+</body>
+</html>

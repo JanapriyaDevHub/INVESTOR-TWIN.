@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research History | INVESTOR TWIN</title>
+<style>
+:root {
+    --bg:#071426;--panel:#102943;--gold:#E9BD61;
+    --white:#E9F1FA;--muted:#91A6BC;--green:#20D6A0;
+    --border:rgba(233,189,97,.18);
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 80% 0%,#173653,transparent 35%),var(--bg);color:var(--white);font-family:Arial,sans-serif}
+.layout{display:flex;min-height:100vh}
+aside{width:245px;flex-shrink:0;padding:28px 18px;background:#051120;border-right:1px solid var(--border)}
+.brand{color:var(--gold);font-size:19px;font-weight:800;letter-spacing:2px}
+.brand-sub{color:var(--muted);font-size:10px;letter-spacing:3px;margin:8px 0 35px}
+.nav-label{color:#71869C;font-size:10px;letter-spacing:2px;margin:24px 10px 12px}
+nav a{display:block;padding:12px;margin:5px 0;color:#A9BBD0;text-decoration:none;border-radius:9px;font-size:13px}
+nav a:hover,nav a.active{color:var(--gold);background:#192c3d;border:1px solid var(--border)}
+main{flex:1;min-width:0;padding:35px 4%}
+.eyebrow{color:var(--green);font-size:10px;letter-spacing:3px;font-weight:bold}
+h1{font-size:36px;margin:12px 0}
+.subtitle{color:var(--muted);font-size:13px;line-height:1.7}
+.card{background:linear-gradient(145deg,#102943,#091d32);border:1px solid var(--border);border-radius:15px;padding:22px;margin-top:22px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+button{background:linear-gradient(110deg,#E9BD61,#F6E7BD);color:#172337;border:0;border-radius:8px;padding:11px 17px;font-weight:bold;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:22px}
+.stat-label{font-size:11px;color:var(--muted)}
+.stat-value{font-size:26px;font-weight:bold;margin-top:12px;color:var(--gold)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{text-align:left;padding:15px 12px;border-bottom:1px solid rgba(145,166,188,.13);font-size:12px}
+th{color:var(--muted);font-weight:600}
+td{color:#DCE7F3}
+.status{color:var(--green)}
+.empty{text-align:center;color:var(--muted);padding:35px}
+.error{color:#FF7185}
+.search{background:#071A2D;border:1px solid var(--border);color:white;padding:12px;border-radius:8px;width:100%;max-width:320px;outline:none}
+.small{font-size:11px;color:var(--muted);margin-top:15px}
+@media(max-width:750px){
+.layout{display:block}aside{width:100%;padding:18px}nav{display:flex;flex-wrap:wrap}
+.nav-label{width:100%;margin:12px 5px 5px}nav a{font-size:11px;padding:9px}
+main{padding:25px 17px}.stats{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+    <div class="brand">INVESTOR TWIN</div>
+    <div class="brand-sub">AURELION SHIELD</div>
+    <nav>
+        <div class="nav-label">WORKSPACE</div>
+        <a href="/dashboard">◈ Dashboard</a>
+        <a href="/research">⌕ Research</a>
+        <a href="/market-court">⚖ Market Court</a>
+        <a href="/evidence-vault">▣ Evidence Vault</a>
+        <a href="/shadow-signal">◉ Shadow Signal</a>
+        <a href="/report">▤ Research Report</a>
+        <div class="nav-label">INTELLIGENCE TOOLS</div>
+        <a href="/what-if">◇ What If Lab</a>
+        <a href="/portfolio">▥ Portfolio Lab</a>
+        <a class="active" href="/history">◷ Research History</a>
+        <div class="nav-label">ACCOUNT</div>
+        <a href="/profile">◎ Investor Profile</a>
+        <a href="/settings">⚙ Settings</a>
+    </nav>
+</aside>
+
+<main>
+    <div class="top">
+        <div>
+            <div class="eyebrow">YOUR RESEARCH ARCHIVE</div>
+            <h1>Research <span style="color:var(--gold)">History</span></h1>
+            <p class="subtitle">Review your previous research sessions and track your analysis journey.</p>
+        </div>
+        <button onclick="loadHistory()">↻ Refresh</button>
+    </div>
+
+    <div class="stats">
+        <div class="card">
+            <div class="stat-label">TOTAL RESEARCH SESSIONS</div>
+            <div class="stat-value" id="totalCount">—</div>
+        </div>
+        <div class="card">
+            <div class="stat-label">UNIQUE COMPANIES</div>
+            <div class="stat-value" id="companyCount">—</div>
+        </div>
+        <div class="card">
+            <div class="stat-label">PENDING SESSIONS</div>
+            <div class="stat-value" id="pendingCount">—</div>
+        </div>
+    </div>
+
+    <section class="card">
+        <div class="top">
+            <h3>Research Records</h3>
+            <input class="search" id="searchInput" placeholder="Search company or symbol...">
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>COMPANY</th>
+                        <th>SYMBOL</th>
+                        <th>STATUS</th>
+                        <th>DATE / TIME</th>
+                    </tr>
+                </thead>
+                <tbody id="historyBody">
+                    <tr><td colspan="4" class="empty">Loading your research history...</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="small" id="message" role="status">Loading records from your account...</p>
+    </section>
+</main>
+</div>
+
+<script>
+const body = document.getElementById("historyBody");
+const message = document.getElementById("message");
+let records = [];
+
+function getRecords(data) {
+    if (Array.isArray(data)) return data;
+    if (Array.isArray(data.history)) return data.history;
+    if (Array.isArray(data.research)) return data.research;
+    if (Array.isArray(data.records)) return data.records;
+    return [];
+}
+
+function formatDate(value) {
+    if (!value) return "Not available";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return String(value);
+    return date.toLocaleString();
+}
+
+function safeText(value) {
+    return value === null || value === undefined || value === ""
+        ? "—" : String(value);
+}
+
+function renderHistory() {
+    const query = document.getElementById("searchInput").value.trim().toLowerCase();
+
+    const filtered = records.filter(item => {
+        const company = safeText(item.company_name || item.company).toLowerCase();
+        const symbol = safeText(item.stock_symbol || item.symbol).toLowerCase();
+        return company.includes(query) || symbol.includes(query);
+    });
+
+    body.replaceChildren();
+
+    if (!filtered.length) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 4;
+        cell.className = "empty";
+        cell.textContent = records.length
+            ? "No matching research records found."
+            : "No research sessions yet. Start your first research!";
+        row.appendChild(cell);
+        body.appendChild(row);
+    }
+
+    filtered.forEach(item => {
+        const row = document.createElement("tr");
+        const company = document.createElement("td");
+        company.textContent = safeText(item.company_name || item.company);
+        const symbol = document.createElement("td");
+        symbol.textContent = safeText(item.stock_symbol || item.symbol);
+        const status = document.createElement("td");
+        status.textContent = safeText(item.analysis_status || item.status || "Pending");
+        status.className = "status";
+        const date = document.createElement("td");
+        date.textContent = formatDate(item.created_at || item.date || item.timestamp);
+
+        row.append(company, symbol, status, date);
+        body.appendChild(row);
+    });
+
+    document.getElementById("totalCount").textContent = records.length;
+    document.getElementById("companyCount").textContent =
+        new Set(records.map(x => safeText(x.company_name || x.company).toLowerCase())).size;
+    document.getElementById("pendingCount").textContent =
+        records.filter(x => String(x.analysis_status || x.status || "pending").toLowerCase() === "pending").length;
+}
+
+async function loadHistory() {
+    message.textContent = "Loading records...";
+    message.className = "small";
+
+    try {
+        const response = await fetch("/api/history", {
+            method: "GET",
+            credentials: "same-origin"
+        });
+
+        if (response.status === 401 || response.status === 403) {
+            window.location.href = "/login";
+            return;
+        }
+
+        if (!response.ok) throw new Error("Unable to load history.");
+
+        const data = await response.json();
+        records = getRecords(data);
+        renderHistory();
+        message.textContent = "Research history loaded successfully.";
+    } catch (error) {
+        body.innerHTML = '<tr><td colspan="4" class="empty error">Could not load research history. Please refresh.</td></tr>';
+        message.textContent = error.message;
+        message.className = "small error";
+    }
+}
+
+document.getElementById("searchInput").addEventListener("input", renderHistory);
+loadHistory();
+</script>
+</body>
+</html>

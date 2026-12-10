@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investor Profile | INVESTOR TWIN</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(ellipse at 15% 15%, rgba(32, 214, 160, .10), transparent 35%),
+                radial-gradient(ellipse at 85% 80%, rgba(233, 189, 97, .12), transparent 35%),
+                linear-gradient(135deg, #061323, #102943 55%, #071426);
+            color: #E9F1FA;
+            font-family: Arial, sans-serif;
+        }
+
+        .profile-shell {
+            width: min(900px, 92%);
+            margin: 45px auto;
+        }
+
+        .profile-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-heading .eyebrow {
+            color: #E9BD61;
+            letter-spacing: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .profile-heading h1 {
+            font-size: clamp(28px, 5vw, 42px);
+            margin: 14px 0;
+            background: linear-gradient(90deg, #F6E7BD, #E9BD61);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .profile-heading p {
+            color: #AFC1D5;
+            line-height: 1.7;
+        }
+
+        .profile-card {
+            background: rgba(7, 20, 38, .78);
+            border: 1px solid rgba(233, 189, 97, .28);
+            border-radius: 22px;
+            padding: clamp(20px, 5vw, 38px);
+            box-shadow: 0 20px 65px rgba(0, 0, 0, .3);
+            backdrop-filter: blur(16px);
+        }
+
+        .profile-section {
+            margin-bottom: 30px;
+        }
+
+        .profile-section h2 {
+            color: #F6E7BD;
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .profile-section > p {
+            color: #91A8BF;
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+
+        .choice-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .choice {
+            display: block;
+            cursor: pointer;
+        }
+
+        .choice input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .choice span {
+            display: block;
+            padding: 17px 12px;
+            min-height: 65px;
+            text-align: center;
+            border: 1px solid rgba(174, 196, 219, .2);
+            border-radius: 13px;
+            background: rgba(16, 41, 67, .65);
+            color: #C6D4E2;
+            transition: .25s;
+        }
+
+        .choice span strong {
+            display: block;
+            color: #F6E7BD;
+            margin-bottom: 6px;
+        }
+
+        .choice span small {
+            color: #91A8BF;
+            font-size: 11px;
+        }
+
+        .choice input:checked + span {
+            border-color: #E9BD61;
+            background: rgba(233, 189, 97, .13);
+            box-shadow: 0 0 18px rgba(233, 189, 97, .12);
+        }
+
+        .choice input:focus-visible + span {
+            outline: 2px solid #20D6A0;
+            outline-offset: 3px;
+        }
+
+        .sector-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .sector-option {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 13px;
+            background: rgba(16, 41, 67, .65);
+            border: 1px solid rgba(174, 196, 219, .18);
+            border-radius: 10px;
+            color: #C6D4E2;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .sector-option input {
+            accent-color: #E9BD61;
+            width: 16px;
+            height: 16px;
+        }
+
+        .profile-submit {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(100deg, #E9BD61, #F6E7BD);
+            color: #071426;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .profile-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(233, 189, 97, .25);
+        }
+
+        .profile-submit:disabled {
+            opacity: .6;
+            cursor: wait;
+            transform: none;
+        }
+
+        #profileMessage {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 14px;
+            min-height: 20px;
+        }
+
+        .profile-note {
+            text-align: center;
+            color: #91A8BF;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 650px) {
+            .choice-grid, .sector-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="profile-shell">
+
+    <header class="profile-heading">
+        <div class="eyebrow">AURELION SHIELD · INVESTOR INTELLIGENCE</div>
+        <h1>Build Your Investor Profile</h1>
+        <p>
+            Help INVESTOR TWIN understand your preferences.
+            Your profile will guide your research experience.
+        </p>
+    </header>
+
+    <form class="profile-card" id="profileForm">
+
+        <section class="profile-section">
+            <h2>01. Investment Experience</h2>
+            <p>How familiar are you with stock market investing?</p>
+
+            <div class="choice-grid">
+                <label class="choice">
+                    <input type="radio" name="experience" value="beginner" checked>
+                    <span>
+                        <strong>Beginner</strong>
+                        <small>I'm learning</small>
+                    </span>
+                </label>
+
+                <label class="choice">
+                    <input type="radio" name="experience" value="intermediate">
+                    <span>
+                        <strong>Intermediate</strong>
+                        <small>I know the basics</small>
+                    </span>
+                </label>
+
+                <label class="choice">
+                    <input type="radio" name="experience" value="experienced">
+                    <span>
+                        <strong>Experienced</strong>
+                        <small>I invest regularly</small>
+                    </span>
+                </label>
+            </div>
+        </section>
+
+        <section class="profile-section">
+            <h2>02. Risk Tolerance</h2>
+            <p>How much investment risk are you comfortable with?</p>
+
+            <div class="choice-grid">
+                <label class="choice">
+                    <input type="radio" name="risk_tolerance" value="low">
+                    <span>
+                        <strong>Low</strong>
+                        <small>Prefer stability</small>
+                    </span>
+                </label>
+
+                <label class="choice">
+                    <input type="radio" name="risk_tolerance" value="moderate" checked>
+                    <span>
+                        <strong>Moderate</strong>
+                        <small>Balanced approach</small>
+                    </span>
+                </label>
+
+                <label class="choice">
+                    <input type="radio" name="risk_tolerance" value="high">
+                    <span>
+                        <strong>High</strong>
+                        <small>Accept higher risk</small>
+                    </span>
+                </label>
+            </div>
+        </section>
+
+        <section class="profile-section">
+            <h2>03. Investment Horizon</h2>
+            <p>How long do you generally plan to hold investments?</p>
+
+            <div class="choice-grid">
+                <label class="choice">
+                    <input type="radio" name="investment_horizon" value="short">
+                    <span>
+                        <strong>Short Term</strong>
+                        <small>Less than 1 year</small>
+                    </span>
+                </label>
+
+                <label class="choice">
+                    <input type="radio" name="investment_horizon" value="medium" checked>
+                    <span>
+                        <strong>Medium Term</strong>
+                        <small>1–5 years</small>
+                    </span>
+                </label>
+
+                <label class="choice">
+                    <input type="radio" name="investment_horizon" value="long">
+                    <span>
+                        <strong>Long Term</strong>
+                        <small>More than 5 years</small>
+                    </span>
+                </label>
+            </div>
+        </section>
+
+        <section class="profile-section">
+            <h2>04. Preferred Sectors</h2>
+            <p>Select the industries you are interested in researching.</p>
+
+            <div class="sector-grid">
+                <label class="sector-option">
+                    <input type="checkbox" name="sector" value="Technology">
+                    Technology
+                </label>
+
+                <label class="sector-option">
+                    <input type="checkbox" name="sector" value="Banking">
+                    Banking
+                </label>
+
+                <label class="sector-option">
+                    <input type="checkbox" name="sector" value="Healthcare">
+                    Healthcare
+                </label>
+
+                <label class="sector-option">
+                    <input type="checkbox" name="sector" value="Energy">
+                    Energy
+                </label>
+
+                <label class="sector-option">
+                    <input type="checkbox" name="sector" value="Automobile">
+                    Automobile
+                </label>
+
+                <label class="sector-option">
+                    <input type="checkbox" name="sector" value="FMCG">
+                    FMCG
+                </label>
+
+                <label class="sector-option">
+                    <input type="checkbox" name="sector" value="Finance">
+                    Finance
+                </label>
+
+                <label class="sector-option">
+                    <input type="checkbox" name="sector" value="Infrastructure">
+                    Infrastructure
+                </label>
+
+                <label class="sector-option">
+                    <input type="checkbox" name="sector" value="Other">
+                    Other
+                </label>
+            </div>
+        </section>
+
+        <button type="submit" class="profile-submit" id="saveProfile">
+            Save Profile & Continue →
+        </button>
+
+        <div id="profileMessage" role="status" aria-live="polite"></div>
+
+        <p class="profile-note">
+            Your preferences help personalize research. They do not guarantee investment outcomes.
+        </p>
+
+    </form>
+</main>
+
+<script>
+    const profileForm = document.getElementById("profileForm");
+    const profileMessage = document.getElementById("profileMessage");
+    const saveButton = document.getElementById("saveProfile");
+
+    // Load previously saved preferences
+    async function loadProfile() {
+        try {
+            const response = await fetch("/api/profile");
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || "Unable to load profile.");
+            }
+
+            const profile = result.profile || {};
+
+            if (profile.experience) {
+                const option = document.querySelector(
+                    `input[name="experience"][value="${profile.experience}"]`
+                );
+                if (option) option.checked = true;
+            }
+
+            if (profile.risk_tolerance) {
+                const option = document.querySelector(
+                    `input[name="risk_tolerance"][value="${profile.risk_tolerance}"]`
+                );
+                if (option) option.checked = true;
+            }
+
+            if (profile.investment_horizon) {
+                const option = document.querySelector(
+                    `input[name="investment_horizon"][value="${profile.investment_horizon}"]`
+                );
+                if (option) option.checked = true;
+            }
+
+            if (profile.preferred_sectors) {
+                const savedSectors = profile.preferred_sectors
+                    .split(",")
+                    .map(item => item.trim());
+
+                document.querySelectorAll('input[name="sector"]').forEach(input => {
+                    input.checked = savedSectors.includes(input.value);
+                });
+            }
+
+        } catch (error) {
+            profileMessage.textContent = error.message;
+            profileMessage.style.color = "#FF8585";
+        }
+    }
+
+    // Save profile to Flask backend
+    profileForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const selectedSectors = Array.from(
+            document.querySelectorAll('input[name="sector"]:checked')
+        ).map(input => input.value);
+
+        const profileData = {
+            experience: document.querySelector('input[name="experience"]:checked').value,
+            risk_tolerance: document.querySelector('input[name="risk_tolerance"]:checked').value,
+            investment_horizon: document.querySelector('input[name="investment_horizon"]:checked').value,
+            preferred_sectors: selectedSectors
+        };
+
+        saveButton.disabled = true;
+        saveButton.textContent = "Saving your profile...";
+        profileMessage.textContent = "";
+
+        try {
+            const response = await fetch("/api/profile", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(profileData)
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || "Could not save your profile.");
+            }
+
+            profileMessage.style.color = "#20D6A0";
+            profileMessage.textContent = "Profile saved successfully! Redirecting...";
+
+            setTimeout(() => {
+                window.location.href = "/dashboard";
+            }, 900);
+
+        } catch (error) {
+            profileMessage.style.color = "#FF8585";
+            profileMessage.textContent = error.message;
+
+            saveButton.disabled = false;
+            saveButton.textContent = "Save Profile & Continue →";
+        }
+    });
+
+    loadProfile();
+</script>
+
+</body>
+</html>

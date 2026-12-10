@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | INVESTOR TWIN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-page">
+
+    <div class="background-effects">
+        <div class="ambient ambient-one"></div>
+        <div class="ambient ambient-two"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <header class="auth-header">
+        <a href="/" class="brand">
+            <div class="brand-icon">◆</div>
+            <div class="brand-text">
+                <span>INVESTOR <strong>TWIN</strong></span>
+                <small>AURELION SHIELD</small>
+            </div>
+        </a>
+        <a href="/" class="back-link">← Back to Home</a>
+    </header>
+
+    <main class="auth-layout">
+
+        <section class="auth-story">
+            <span class="section-kicker">YOUR RESEARCH JOURNEY STARTS HERE</span>
+            <h1>Think clearly.<br><span class="gold-text">Research confidently.</span></h1>
+            <p>
+                Create your account and explore a research environment
+                built around evidence, opposing perspectives and
+                transparent reasoning.
+            </p>
+
+            <div class="auth-points">
+                <div><span>✓</span> Evidence-first research</div>
+                <div><span>✓</span> Multiple analytical perspectives</div>
+                <div><span>✓</span> Clear risks and uncertainty</div>
+            </div>
+
+            <div class="auth-security-note">
+                <span class="security-symbol">⬡</span>
+                <div>
+                    <strong>Protected account access</strong>
+                    <small>Your password is stored as a secure hash.</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="auth-card">
+            <div class="auth-card-top">
+                <span class="auth-mini-label">NEW ACCOUNT</span>
+                <div class="auth-card-icon">✦</div>
+            </div>
+
+            <h2>Create your account</h2>
+            <p class="auth-subtitle">Start your evidence-led research experience.</p>
+
+            <form id="signupForm" class="auth-form">
+
+                <div class="field-group">
+                    <label for="name">Full name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your name"
+                        maxlength="100"
+                        autocomplete="name"
+                        required>
+                </div>
+
+                <div class="field-group">
+                    <label for="email">Email address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="you@example.com"
+                        maxlength="254"
+                        autocomplete="email"
+                        required>
+                </div>
+
+                <div class="field-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        minlength="8"
+                        maxlength="128"
+                        autocomplete="new-password"
+                        required>
+                    <small class="field-hint">Use at least 8 characters.</small>
+                </div>
+
+                <div class="field-group">
+                    <label for="confirmPassword">Confirm password</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        placeholder="Enter password again"
+                        minlength="8"
+                        maxlength="128"
+                        autocomplete="new-password"
+                        required>
+                </div>
+
+                <label class="terms-check">
+                    <input type="checkbox" id="terms" required>
+                    <span>I understand this is an educational research platform, not financial advice.</span>
+                </label>
+
+                <div id="signupMessage" class="auth-message" role="status" aria-live="polite"></div>
+
+                <button type="submit" class="auth-submit" id="signupButton">
+                    Create Account <span>↗</span>
+                </button>
+
+            </form>
+
+            <div class="auth-switch">
+                Already have an account?
+                <a href="{{ url_for('login') }}">Log in</a>
+            </div>
+
+            <div class="auth-disclaimer">
+                By creating an account, you agree to use the platform
+                responsibly. Research outputs may contain uncertainty.
+            </div>
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

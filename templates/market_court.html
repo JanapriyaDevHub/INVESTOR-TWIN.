@@ -1,0 +1,638 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Court | INVESTOR TWIN</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * { box-sizing:border-box; }
+
+        body {
+            background:#071426;
+            color:#E9F1FA;
+            font-family:'DM Sans',sans-serif;
+            margin:0;
+        }
+
+        .court-layout { display:flex; min-height:100vh; }
+
+        .court-sidebar {
+            width:245px;
+            flex-shrink:0;
+            background:#091a2e;
+            border-right:1px solid #203750;
+            padding:28px 18px;
+        }
+
+        .court-brand {
+            color:#F6E7BD;
+            font-family:'Space Grotesk';
+            font-size:19px;
+            font-weight:700;
+            margin-bottom:42px;
+        }
+
+        .court-brand small {
+            display:block;
+            color:#E9BD61;
+            font-size:9px;
+            letter-spacing:3px;
+            margin-top:5px;
+        }
+
+        .court-nav { display:grid; gap:9px; }
+
+        .court-nav a {
+            color:#a9bbce;
+            text-decoration:none;
+            padding:12px 14px;
+            border-radius:10px;
+            font-size:13px;
+            transition:.2s;
+        }
+
+        .court-nav a:hover,
+        .court-nav a.active {
+            background:#18334e;
+            color:#E9BD61;
+        }
+
+        .court-main {
+            flex:1;
+            min-width:0;
+            padding:38px;
+        }
+
+        .court-top {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:15px;
+            flex-wrap:wrap;
+            margin-bottom:30px;
+        }
+
+        .court-kicker {
+            color:#E9BD61;
+            font-size:11px;
+            letter-spacing:3px;
+            font-weight:700;
+        }
+
+        .court-title {
+            font-family:'Space Grotesk';
+            font-size:clamp(27px,4vw,39px);
+            margin:9px 0;
+        }
+
+        .court-subtitle {
+            color:#91a7bd;
+            font-size:14px;
+        }
+
+        .court-status {
+            border:1px solid #765f32;
+            background:#241f17;
+            color:#E9BD61;
+            padding:9px 14px;
+            border-radius:30px;
+            font-size:11px;
+        }
+
+        .research-banner {
+            background:linear-gradient(120deg,#102943,#142b43);
+            border:1px solid #29445e;
+            border-radius:17px;
+            padding:23px;
+            margin-bottom:20px;
+        }
+
+        .research-banner small {
+            color:#E9BD61;
+            letter-spacing:2px;
+            font-size:10px;
+        }
+
+        .research-banner h2 {
+            font-family:'Space Grotesk';
+            margin:10px 0 5px;
+            font-size:22px;
+        }
+
+        .research-banner p {
+            color:#9eb1c4;
+            font-size:13px;
+            margin:0;
+        }
+
+        .action-panel {
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:15px;
+            flex-wrap:wrap;
+            background:#0c2035;
+            border:1px solid #29445e;
+            padding:18px;
+            border-radius:14px;
+            margin-bottom:25px;
+        }
+
+        .action-panel p {
+            color:#91a7bd;
+            font-size:12px;
+            margin:5px 0 0;
+        }
+
+        .run-button {
+            border:0;
+            border-radius:9px;
+            padding:13px 22px;
+            background:linear-gradient(120deg,#E9BD61,#F6E7BD);
+            color:#071426;
+            font-weight:700;
+            font-size:13px;
+            cursor:pointer;
+            transition:.2s;
+        }
+
+        .run-button:hover { transform:translateY(-2px); }
+
+        .run-button:disabled {
+            opacity:.5;
+            cursor:not-allowed;
+            transform:none;
+        }
+
+        .agent-grid {
+            display:grid;
+            grid-template-columns:repeat(2,minmax(0,1fr));
+            gap:17px;
+        }
+
+        .agent-card {
+            background:linear-gradient(145deg,#10243a,#0b1c30);
+            border:1px solid #243d56;
+            border-radius:16px;
+            padding:22px;
+            min-height:180px;
+        }
+
+        .agent-icon {
+            width:42px;
+            height:42px;
+            display:grid;
+            place-items:center;
+            border-radius:12px;
+            background:#1b3853;
+            color:#E9BD61;
+            font-size:20px;
+            margin-bottom:17px;
+        }
+
+        .agent-card h3 {
+            font-family:'Space Grotesk';
+            margin:0 0 8px;
+            font-size:17px;
+        }
+
+        .agent-description {
+            color:#91a7bd;
+            font-size:12px;
+            line-height:1.7;
+            white-space:pre-wrap;
+            overflow-wrap:anywhere;
+        }
+
+        .agent-state {
+            color:#E9BD61;
+            font-size:10px;
+            letter-spacing:1px;
+            margin-top:16px;
+        }
+
+        .result-panel {
+            display:none;
+            margin-top:25px;
+            background:#0c2035;
+            border:1px solid #29445e;
+            border-radius:16px;
+            padding:23px;
+        }
+
+        .result-panel h2 {
+            color:#F6E7BD;
+            font-family:'Space Grotesk';
+            margin-top:0;
+        }
+
+        .result-text {
+            color:#c3d1df;
+            font-size:13px;
+            line-height:1.9;
+            white-space:pre-wrap;
+            overflow-wrap:anywhere;
+        }
+
+        .court-message {
+            display:none;
+            margin-top:18px;
+            padding:14px;
+            border-radius:10px;
+            background:#102943;
+            border:1px solid #29445e;
+            color:#F6E7BD;
+            font-size:13px;
+            line-height:1.6;
+        }
+
+        .court-note {
+            margin-top:24px;
+            padding:18px;
+            border-left:3px solid #E9BD61;
+            background:#10243a;
+            border-radius:0 10px 10px 0;
+            color:#a9bbce;
+            font-size:12px;
+            line-height:1.7;
+        }
+
+        .court-note strong { color:#F6E7BD; }
+
+        .court-footer {
+            color:#647e98;
+            font-size:11px;
+            margin-top:30px;
+        }
+
+        @media(max-width:850px) {
+            .court-sidebar { width:190px; }
+            .court-main { padding:25px 18px; }
+        }
+
+        @media(max-width:600px) {
+            .court-layout { display:block; }
+            .court-sidebar { width:auto; padding:18px; }
+            .court-brand { margin-bottom:15px; }
+            .court-nav { display:flex; overflow-x:auto; }
+            .court-nav a { white-space:nowrap; }
+            .agent-grid { grid-template-columns:1fr; }
+            .court-main { padding:23px 15px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="court-layout">
+
+    <aside class="court-sidebar">
+        <div class="court-brand">
+            ◆ INVESTOR TWIN
+            <small>AURELION SHIELD</small>
+        </div>
+
+        <nav class="court-nav">
+            <a href="/dashboard">◈ Dashboard</a>
+            <a href="/research">⌕ Research Desk</a>
+            <a href="/market-court" class="active">⚖ Market Court</a>
+            <a href="/evidence-vault">◇ Evidence Vault</a>
+            <a href="/shadow-signal">◉ Shadow Signal</a>
+            <a href="/report">▤ Research Report</a>
+            <a href="/what-if">⟡ What If Lab</a>
+            <a href="/portfolio">▦ Portfolio Lab</a>
+            <a href="/history">◷ Research History</a>
+            <a href="/settings">⚙ Settings</a>
+        </nav>
+    </aside>
+
+    <main class="court-main">
+
+        <div class="court-top">
+            <div>
+                <div class="court-kicker">MULTI-AGENT INTELLIGENCE</div>
+                <h1 class="court-title">⚖ Market Court</h1>
+                <p class="court-subtitle">
+                    Challenge assumptions. Compare perspectives. Defend every decision.
+                </p>
+            </div>
+
+            <span class="court-status" id="engineStatus">
+                ● CONNECTING TO ENGINE
+            </span>
+        </div>
+
+        <section class="research-banner">
+            <small>ACTIVE RESEARCH SESSION</small>
+            <h2 id="companyName">Loading research...</h2>
+            <p id="companySymbol">Checking your research history.</p>
+        </section>
+
+        <section class="action-panel">
+            <div>
+                <strong>AI Market Court Analysis</strong>
+                <p>Run the four-agent research discussion for your latest research session.</p>
+            </div>
+
+            <button class="run-button" id="runAnalysis" disabled>
+                ⚡ Run AI Analysis
+            </button>
+        </section>
+
+        <div class="agent-grid">
+
+            <article class="agent-card">
+                <div class="agent-icon">↗</div>
+                <h3>Bull Agent</h3>
+                <div class="agent-description" id="bullResult">
+                    Examines potential positive factors, business strengths and growth drivers.
+                </div>
+                <div class="agent-state" id="bullState">● WAITING</div>
+            </article>
+
+            <article class="agent-card">
+                <div class="agent-icon">↘</div>
+                <h3>Bear Agent</h3>
+                <div class="agent-description" id="bearResult">
+                    Challenges assumptions and examines potential downside risks.
+                </div>
+                <div class="agent-state" id="bearState">● WAITING</div>
+            </article>
+
+            <article class="agent-card">
+                <div class="agent-icon">◇</div>
+                <h3>Evidence Agent</h3>
+                <div class="agent-description" id="evidenceResult">
+                    Identifies claims that require independent source verification.
+                </div>
+                <div class="agent-state" id="evidenceState">● WAITING</div>
+            </article>
+
+            <article class="agent-card">
+                <div class="agent-icon">⚖</div>
+                <h3>Judge Agent</h3>
+                <div class="agent-description" id="judgeResult">
+                    Compares arguments and produces a balanced conclusion.
+                </div>
+                <div class="agent-state" id="judgeState">● WAITING</div>
+            </article>
+
+        </div>
+
+        <section class="result-panel" id="finalResult">
+            <h2>⚖ Court Verdict</h2>
+            <div class="result-text" id="finalVerdict"></div>
+        </section>
+
+        <div class="court-message" id="courtMessage"></div>
+
+        <div class="court-note">
+            <strong>Research transparency:</strong>
+            AI-generated analysis is not live market data or independently verified evidence.
+            No fabricated citations, stock prices or guaranteed forecasts are presented.
+            This platform is for educational research, not financial advice.
+        </div>
+
+        <div class="court-footer">
+            INVESTOR TWIN · TRUST THE EVIDENCE. DEFEND EVERY DECISION.
+        </div>
+
+    </main>
+</div>
+
+<script>
+let activeResearchId = null;
+
+const sections = [
+    {
+        key: "bull",
+        heading: "BULL AGENT",
+        element: "bullResult",
+        state: "bullState"
+    },
+    {
+        key: "bear",
+        heading: "BEAR AGENT",
+        element: "bearResult",
+        state: "bearState"
+    },
+    {
+        key: "evidence",
+        heading: "EVIDENCE AGENT",
+        element: "evidenceResult",
+        state: "evidenceState"
+    },
+    {
+        key: "judge",
+        heading: "JUDGE AGENT",
+        element: "judgeResult",
+        state: "judgeState"
+    }
+];
+
+function showMessage(message) {
+    const box = document.getElementById("courtMessage");
+    box.textContent = message;
+    box.style.display = "block";
+}
+
+function hideMessage() {
+    document.getElementById("courtMessage").style.display = "none";
+}
+
+function extractSection(text, heading, nextHeadings) {
+    const start = text.toUpperCase().indexOf(heading);
+
+    if (start === -1) return "Section not separately identified in the AI response.";
+
+    const contentStart = start + heading.length;
+    let end = text.length;
+
+    for (const next of nextHeadings) {
+        const position = text.toUpperCase().indexOf(next, contentStart);
+        if (position !== -1 && position < end) end = position;
+    }
+
+    return text.substring(contentStart, end)
+        .replace(/^[\s:#*-]+/, "")
+        .trim();
+}
+
+async function loadLatestResearch() {
+    try {
+        const response = await fetch("/api/history");
+
+        if (response.status === 401) {
+            window.location.href = "/login";
+            return;
+        }
+
+        if (!response.ok) throw new Error("Could not load research history.");
+
+        const result = await response.json();
+        const records = result.history || [];
+
+        const latest = records[0];
+
+        if (!latest) {
+            document.getElementById("companyName").textContent =
+                "No research selected";
+
+            document.getElementById("companySymbol").textContent =
+                "Start a research session from the Research Desk.";
+
+            document.getElementById("engineStatus").textContent =
+                "● NO ACTIVE SESSION";
+
+            return;
+        }
+
+        activeResearchId = latest.id;
+
+        document.getElementById("companyName").textContent =
+            latest.company_name;
+
+        document.getElementById("companySymbol").textContent =
+            "Stock symbol: " + latest.stock_symbol +
+            " · Research ID: " + latest.id;
+
+        document.getElementById("engineStatus").textContent =
+            "● BACKEND CONNECTED";
+
+        document.getElementById("runAnalysis").disabled = false;
+
+        if (latest.analysis_status === "completed") {
+            showMessage(
+                "A previous analysis exists for this research session. " +
+                "You can run the analysis again."
+            );
+        }
+
+    } catch (error) {
+        console.error(error);
+        showMessage("Unable to load your research session. Please refresh.");
+    }
+}
+
+function displayAnalysis(text) {
+    for (let i = 0; i < sections.length; i++) {
+        const section = sections[i];
+
+        const nextHeadings = sections
+            .slice(i + 1)
+            .map(item => item.heading)
+            .concat(["FINAL VERDICT", "LIMITATIONS"]);
+
+        const content = extractSection(
+            text,
+            section.heading,
+            nextHeadings
+        );
+
+        document.getElementById(section.element).textContent = content;
+        document.getElementById(section.state).textContent = "● ANALYSIS RECEIVED";
+    }
+
+    const verdict = extractSection(
+        text,
+        "FINAL VERDICT",
+        ["LIMITATIONS"]
+    );
+
+    document.getElementById("finalVerdict").textContent =
+        verdict || text;
+
+    document.getElementById("finalResult").style.display = "block";
+}
+
+async function runAnalysis() {
+    if (!activeResearchId) {
+        showMessage("No active research session. Start from Research Desk.");
+        return;
+    }
+
+    const button = document.getElementById("runAnalysis");
+
+    button.disabled = true;
+    button.textContent = "⏳ Agents are analysing...";
+
+    hideMessage();
+
+    document.getElementById("finalResult").style.display = "none";
+
+    sections.forEach(section => {
+        document.getElementById(section.element).textContent =
+            "AI agent is preparing its analysis...";
+
+        document.getElementById(section.state).textContent =
+            "● PROCESSING";
+    });
+
+    document.getElementById("engineStatus").textContent =
+        "● ANALYSIS RUNNING";
+
+    try {
+        const response = await fetch("/api/analyze", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                research_id: activeResearchId
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Analysis failed.");
+        }
+
+        const analysisText = result.report?.analysis_text;
+
+        if (!analysisText) {
+            throw new Error("AI returned no readable analysis.");
+        }
+
+        displayAnalysis(analysisText);
+
+        document.getElementById("engineStatus").textContent =
+            "● ANALYSIS COMPLETED";
+
+        showMessage(
+            "Analysis completed and saved to your research history. " +
+            "Remember: claims and evidence still require independent verification."
+        );
+
+    } catch (error) {
+        console.error(error);
+
+        document.getElementById("engineStatus").textContent =
+            "● ANALYSIS ERROR";
+
+        sections.forEach(section => {
+            document.getElementById(section.state).textContent =
+                "● NOT COMPLETED";
+        });
+
+        showMessage(error.message);
+    } finally {
+        button.disabled = !activeResearchId;
+        button.textContent = "⚡ Run AI Analysis";
+    }
+}
+
+document.getElementById("runAnalysis")
+    .addEventListener("click", runAnalysis);
+
+loadLatestResearch();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In | INVESTOR TWIN</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-page">
+
+    <div class="background-effects">
+        <div class="ambient ambient-one"></div>
+        <div class="ambient ambient-two"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <header class="auth-header">
+        <a href="/" class="brand">
+            <div class="brand-icon">◆</div>
+            <div class="brand-text">
+                <span>INVESTOR <strong>TWIN</strong></span>
+                <small>AURELION SHIELD</small>
+            </div>
+        </a>
+        <a href="/" class="back-link">← Back to Home</a>
+    </header>
+
+    <main class="auth-layout login-layout">
+
+        <section class="auth-story">
+            <span class="section-kicker">WELCOME BACK</span>
+            <h1>Return to<br><span class="gold-text">the evidence.</span></h1>
+            <p>
+                Continue your research journey. Revisit your
+                watchlist, investigate market signals and
+                explore transparent analysis.
+            </p>
+
+            <div class="auth-points">
+                <div><span>✓</span> Your research workspace</div>
+                <div><span>✓</span> Your saved watchlist</div>
+                <div><span>✓</span> Your research history</div>
+            </div>
+
+            <div class="auth-security-note">
+                <span class="security-symbol">⬡</span>
+                <div>
+                    <strong>Secure sign-in</strong>
+                    <small>Your account is accessible through your login session.</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="auth-card login-card">
+            <div class="auth-card-top">
+                <span class="auth-mini-label">ACCOUNT ACCESS</span>
+                <div class="auth-card-icon">✦</div>
+            </div>
+
+            <h2>Welcome back</h2>
+            <p class="auth-subtitle">Log in to your Investor Twin account.</p>
+
+            <form id="loginForm" class="auth-form">
+
+                <div class="field-group">
+                    <label for="email">Email address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="you@example.com"
+                        maxlength="254"
+                        autocomplete="email"
+                        required>
+                </div>
+
+                <div class="field-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        maxlength="128"
+                        autocomplete="current-password"
+                        required>
+                </div>
+
+                <div id="loginMessage" class="auth-message" role="status" aria-live="polite"></div>
+
+                <button type="submit" class="auth-submit" id="loginButton">
+                    Log In Securely <span>↗</span>
+                </button>
+
+            </form>
+
+            <div class="auth-switch">
+                New to Investor Twin?
+                <a href="{{ url_for('signup') }}">Create an account</a>
+            </div>
+
+            <div class="auth-disclaimer">
+                INVESTOR TWIN is an educational research platform,
+                not a financial adviser or trading service.
+            </div>
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
