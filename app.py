@@ -99,7 +99,7 @@ def initialize_database():
     db.commit()
     db.close()
 
-
+initialize_database()
 # --------------------------------
 # AUTHENTICATION HELPERS
 # --------------------------------
